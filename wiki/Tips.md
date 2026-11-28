@@ -726,7 +726,7 @@ VT220 application keypad codes in non-VT220 mode
 with application keypad mode enabled but application cursor keys disabled 
 (a combination that does not occur with applications that control 
 their screen settings via terminfo) but this used to confuse some 
-applications [issue #1357](https://github.com/mintty/mintty/issues/1357).
+applications ([issue #1357](https://github.com/mintty/mintty/issues/1357)).
 From 3.8.3, this is no longer the default but can be enabled either by 
 setting option OldAppKeypad or if Escape key mode (DECSET 7727) is active, 
 based on the assumption that an application that uses Escape key mode 
@@ -803,6 +803,86 @@ Since 3.8.3, shortcut override mode no longer disables a user-assigned Compose k
 For a separate compose key solution, the most seamless and stable 
 **Compose Key for Windows** is 
 **[WinCompose](https://github.com/SamHocevar/wincompose)**.
+
+
+## Input Method support ##
+
+IMEs (input method editors) are system modules that enable character input 
+in complex scripts. Their base function is independent of applications, 
+but some interworking may occur and some quirks may call for workarounds.
+
+Most input methods support fast switching between IME open state / 
+native IME input active, and “alphanumeric mode”, to support Latin text 
+input, e.g. for command-line operation.
+
+### IME mode escape sequences ###
+
+[control sequence `CSI < t`](https://github.com/mintty/mintty/wiki/CtrlSeqs#input-method) 
+allows an application (or a shell prompt) to explicitly set/reset IME open mode 
+(fixed in 3.8.4); there are also save/restore sequences.
+
+### IME mode user-definable function ###
+
+User-definable function `toggle-ime` also changes IME open state and can 
+be configured into a menu or attached to a keyboard key.
+
+### Automatic IME mode reset ###
+
+With setting KeyAlphaMode (on by default), mintty tries to reset IME open state 
+automatically on a new command line, in order to support Latin command input.
+In order not to affect fullscreen applications like editors, mintty 
+does not apply this reset while the alternate screen is active or 
+either of application cursor keys or application keypad mode is active.
+
+### IME cursor colour ###
+
+With setting `IMECursorColour`, mintty can indicate whether IME native/open 
+mode is currently active.
+Also, since 3.8.4, the OSC 12 control sequence to change the cursor colour, 
+changes IME cursor colour while IME native mode is active, so it is possible 
+to dynamically select IME cursor colour for both modes independently.
+
+### Managing IME state over focus switch ###
+
+With experimental setting `IMEFocusFix` mintty applies a workaround 
+for glitches by IMEs which do not keep the current IME open mode 
+after window focus switch (focus out/in). 
+Unfortunately, no generic workaround that would adjust to the selected IME 
+was found, so the setting is necessary and needs to match the IME 
+as shown in the table below.
+Some IMEs will need double Shift rather than just Shift to switch 
+open mode after a window focus switch. Mintty also compensates for that 
+with most IMEs.
+The setting and its effective values are specified in the manual.
+
+Working values are listed in the table:
+
+| `IMEFocusFix=` | works in IME                           |
+|:---------------|:---------------------------------------|
+| 8              | Japanese „Microsoft-IME“               |
+| 8              | Korean „Microsoft-IME“                 |
+| 2,8            | Korean „Microsoft-IME“                 |
+| 2              | Korean „Microsoft-IME“ keyboard option „previous version“ |
+| 2              | Korean „Microsoft-IME“ in Windows 10   |
+| 2              | 412 Korean „Microsoft Old Hangul“      |
+| 11             | Vietnamese „Telex“                     |
+| 2              | 804 Chinese simplified „Microsoft PinYin“ |
+| —              | 804 Chinese simplified „Microsoft PinYin“ in Windows 10                 |
+| 11             | 804 Chinese simplified „Microsoft Wubi“   |
+| 2,11           | 804 Chinese simplified „Microsoft Wubi“   |
+| 11             | 404 Chinese traditional „Microsoft Bopomofo“  |
+| 2,11           | 404 Chinese traditional „Microsoft Bopomofo“  |
+| 2,8,11         | 404 Chinese traditional „Microsoft Bopomofo“  |
+| 6 (*)          | Chinese traditional „Microsoft Changjie“      |
+| 6 (*)          | Chinese traditional „Microsoft Quick“         |
+| —              | Chinese traditional „Chinese Traditional DaYi“  |
+| 2              | Chinese traditional „Chinese Traditional DaYi“  |
+| —              | Chinese traditional „Chinese Traditional Array“ |
+| 2              | Chinese traditional „Chinese Traditional Array“ |
+| –              | Yi                                              |
+| —              | Amharic                                         |
+| —              | Tigrinya                                        |
+| 6              | Malayalam                                       |
 
 
 ## Appearance ##

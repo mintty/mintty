@@ -110,6 +110,10 @@ static bool default_size_token = false;
 bool clipboard_token = false;
 bool keep_screen_on = false;
 bool force_opaque = false;
+// IME state control and workaround
+static bool open_IME = false;
+static bool msIME = false;
+static uint ime_focus_token = 0;
 #ifdef sanitize_min_restore_via_sync
 // multi-tab minimise/restore management:
 static bool restoring = false;
@@ -154,6 +158,7 @@ static bool wsltty_appx = false;
 OSVERSIONINFO winver;
 
 static void win_save_restore_ime_status(bool save);
+static void setup_ime_focus_glitch_workaround(void);
 
 
 static HBITMAP caretbm;
@@ -5184,6 +5189,59 @@ static struct {
       term_indicate_ime(win_get_ime());
 
     when WM_IME_NOTIFY:
+#define IMN_FIXFOCUS 0x0000
+
+#ifdef debug_ime
+static char * IMN[] = {
+	"IMN_FIXFOCUS",
+	"IMN_CLOSESTATUSWINDOW",
+	"IMN_OPENSTATUSWINDOW",
+	"IMN_CHANGECANDIDATE",
+	"IMN_CLOSECANDIDATE",
+	"IMN_OPENCANDIDATE",
+	"IMN_SETCONVERSIONMODE",
+	"IMN_SETSENTENCEMODE",
+	"IMN_SETOPENSTATUS",
+	"IMN_SETCANDIDATEPOS",
+	"IMN_SETCOMPOSITIONFONT",
+	"IMN_SETCOMPOSITIONWINDOW",
+	"IMN_SETSTATUSWINDOWPOS",
+	"IMN_GUIDELINE",
+	"IMN_PRIVATE",
+};
+      char * imn = wp < lengthof(IMN) ? IMN[wp] : "?";
+      if ((wp != IMN_SETCOMPOSITIONWINDOW && wp != 0x000F) || ime_focus_token)
+        printf("WM_IME_NOTIFY wp %X (%s) lp %X get_ime %d focus_token %04X\n", (int)wp, imn, (int)lp, win_get_ime(), ime_focus_token);
+#endif
+
+      uint imn_mask = 1 << wp;
+      if (ime_focus_token & imn_mask) {
+        // trigger postponed event to actually restore the IME status
+        PostMessage(wnd, WM_IME_NOTIFY, IMN_FIXFOCUS, wp);
+      }
+      // postponed handling of window focus and IME reactivation
+      if (wp == IMN_FIXFOCUS) {
+        // postponed event to restore the IME status
+        uint imn_mask = 1 << lp;
+        if (ime_focus_token & imn_mask) {
+          // workaround for the unstable open status glitch (~#1375)
+          // see description at setup_ime_focus_glitch_workaround()
+          //printf("- handling postponed focus %d\n", (int)lp);
+          if (!msIME || open_IME)
+            win_save_restore_ime_status(false);  // restore IME Open status
+
+          // attempt to compensate for the second IME double-Shift glitch
+          // described at setup_ime_focus_glitch_workaround() -
+          // this did not make a difference for the checked IMEs,
+          // whether before or after the restore
+          //win_key_fake(VK_SHIFT);
+
+          ime_focus_token &= ~imn_mask;
+        }
+
+        return 0;
+      }
+
       if (wp == IMN_SETOPENSTATUS || wp == IMN_SETCONVERSIONMODE)
         term_indicate_ime(win_get_ime());
 
@@ -5272,6 +5330,14 @@ static struct {
 #endif
 
     when WM_ACTIVATE:
+      // workaround for the loss of IME open state after focus out/in:
+      // indicate focus-in for WM_IME_NOTIFY/IMN_SETOPENSTATUS
+      // and setup IMN messages to trigger the workaround;
+      // some IMEs send an IME Notify between WM_ACTIVATE and WM_SETFOCUS,
+      // so it is not clear whether this should be done here or there -
+      // for the IMEs checked, no difference was noticed though
+      //setup_ime_focus_glitch_workaround();
+
       //printf("[%p] WM_ACTIVATE act %d focus %d posch %d\n", wnd, (wp & 0xF) != WA_INACTIVE, GetFocus() == wnd, poschanging);
       if ((wp & 0xF) != WA_INACTIVE) {
         flash_taskbar(false);  /* stop */
@@ -5300,10 +5366,18 @@ static struct {
       trace_resize(("# WM_SETFOCUS VK_SHIFT %02X\n", (uchar)GetKeyState(VK_SHIFT)));
       term_set_focus(true, false);
 
+      // workaround for the loss of IME open state after focus out/in:
+      // this does not work, IME Open status will be overridden later
+      //win_save_restore_ime_status(false);
+      // so we tried it this way:
+      // indicate focus-in for WM_IME_NOTIFY/IMN_SETOPENSTATUS
+      // and setup IMN messages to trigger the workaround
+      // see comment under WM_ACTIVATE above about where to do this
+      setup_ime_focus_glitch_workaround();
+
       // tab management: do not repeat here; may cause tab switching
       //win_set_tab_focus('F');  // unhide this tab and hide others
 
-      win_save_restore_ime_status(false);
       win_sys_style(true);
       CreateCaret(wnd, caretbm, 0, 0);
       //flash_taskbar(false);  /* stop; not needed when leaving search bar */
@@ -5314,7 +5388,7 @@ static struct {
     when WM_KILLFOCUS:
       win_show_mouse();
       term_set_focus(false, false);
-      win_save_restore_ime_status(true);
+      win_save_restore_ime_status(true);  // save IME Open status
       win_sys_style(false);
       win_destroy_tip();
       DestroyCaret();
@@ -5942,6 +6016,7 @@ win_has_ime(void)
 	ImmGetIMEFileNameW(GetKeyboardLayout(0), 0, 0)
 		always returns 0, might work for legacy IME methods
   */
+  msIME = false;
 
   // try legacy IME method first
   if (ImmGetIMEFileNameW(GetKeyboardLayout(0), 0, 0))
@@ -5990,13 +6065,29 @@ win_has_ime(void)
   int is_ime = SUCCEEDED(hr)
                && profile.dwProfileType == TF_PROFILETYPE_INPUTPROCESSOR;
 
+  // get name of TSF IME, to detect certain IMEs that need special handling 
+  // within the focus-switch IME state preservation workaround
+  BSTR description = 0;
+  hr = ITfInputProcessorProfiles_GetLanguageProfileDescription(
+        profiles,
+        &profile.clsid,
+        profile.langid,
+        &profile.guidProfile,
+        &description
+  );
+  if (SUCCEEDED(hr) && description) {
+    //printf("has_ime TSF IME %d <%ls>\n", is_ime, description ?: W("?"));
+    msIME = 0 == wcscmp(description, W("Microsoft-IME"));
+    SysFreeString(description);
+  }
+
   ITfInputProcessorProfileMgr_Release(mgr);
   ITfInputProcessorProfiles_Release(profiles);
 
   return is_ime;
 
 #else
-  return true;
+  return false;
 #endif
 }
 
@@ -6008,7 +6099,11 @@ win_has_ime(void)
 bool
 win_get_ime(void)
 {
-  //printf("win_get_ime [isIME %d IMEfn %d has_IME %d open %d]\n", ImmIsIME(GetKeyboardLayout(0)), ImmGetIMEFileNameW(GetKeyboardLayout(0), 0, 0), win_has_ime(), ImmGetOpenStatus(imc));
+  DWORD conv, sent;
+#ifdef debug_ime
+  ImmGetConversionStatus(imc, &conv, &sent);
+  printf("win_get_ime [isIME %d IMEfn %d has_IME %d open %d conv %02X sent %02X]\n", ImmIsIME(GetKeyboardLayout(0)), ImmGetIMEFileNameW(GetKeyboardLayout(0), 0, 0), win_has_ime(), ImmGetOpenStatus(imc), conv, sent);
+#endif
 
   // check the open status and the CMODE_NATIVE flag,
   // but only if the current keyboard layout has an IME
@@ -6019,7 +6114,6 @@ win_get_ime(void)
   if (!ImmGetOpenStatus(imc))
     return false;
 
-  DWORD conv, sent;
   if (ImmGetOpenStatus(imc) && ImmGetConversionStatus(imc, &conv, &sent))
     return conv & IME_CMODE_NATIVE;
   else
@@ -6051,7 +6145,7 @@ win_set_ime(bool open)
 }
 
 /*
-   Save or restore IME conversion mode
+   Save or restore IME open status / conversion mode
  */
 static void
 win_save_restore_ime_status(bool save)
@@ -6061,12 +6155,50 @@ static DWORD conversion = 0;
   DWORD sentence;
 
   if (save) {
+    open_IME = ImmGetOpenStatus(imc);
     saved_IME = ImmGetConversionStatus(imc, &conversion, &sentence);
   }
   else if (saved_IME) {
+    ImmSetOpenStatus(imc, open_IME);
     DWORD oldconv;
     if (ImmGetConversionStatus(imc, &oldconv, &sentence))
       ImmSetConversionStatus(imc, conversion, sentence);
+  }
+}
+
+/*
+   IMEs have two glitches around window focus change:
+   - unstable open status glitch (~#1375):
+     when window focus is moved out and later back in, 
+     IME open status may flip to not ope,
+     for which mintty now provides a configurable workaround mechanism
+   - double-Shift glitch:
+     even if the workaround restores the previous open status properly, 
+     it may be necessary to activate the respective toggle function 
+     (e.g. Shift) twice in order to reenable IME open state,
+     this additional glitch can be tweaked for many IMEs but maybe 
+     not for all (a working tweak was not found for Changjie)
+ */
+static void
+setup_ime_focus_glitch_workaround()
+{
+  ime_focus_token = 0;
+  char * imeswitchmode = (char *)cfg.ime_focus_fix;
+  while (*imeswitchmode) {
+    while (*imeswitchmode && (*imeswitchmode < '0' || *imeswitchmode > '9'))
+      imeswitchmode++;
+    int mode, n;
+    if (sscanf(imeswitchmode, "%d%n", &mode, &n) == 1) {
+      imeswitchmode += n;
+      ime_focus_token |= 1 << mode;
+    }
+    else
+      break;
+  }
+
+  if (ime_focus_token & (1 << IMN_FIXFOCUS)) {
+    // trigger postponed event to actually restore the IME status
+    PostMessage(wnd, WM_IME_NOTIFY, IMN_FIXFOCUS, IMN_FIXFOCUS);
   }
 }
 

@@ -104,6 +104,7 @@ typedef struct {
   bool altgr_is_alt;
   int ctrl_alt_delay_altgr;
   bool key_alpha_mode;
+  string ime_focus_fix;
   char old_altgr_detection;
   int old_modify_keys;
   int format_other_keys;

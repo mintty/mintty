@@ -137,7 +137,7 @@ ifneq ($(platform), msys)
 endif
 extralibs=$(scriptlib) $(downldlib) $(emojilib) -lshlwapi
 LDFLAGS := -L$(shell $(CC) -print-file-name=w32api) -static-libgcc
-LDLIBS := -mwindows $(extralibs) -lcomctl32 -limm32 -lwinmm -lwinspool -lole32 -luuid -lmpr
+LDLIBS := -mwindows $(extralibs) -lcomctl32 -limm32 -lwinmm -lwinspool -lole32 -loleaut32 -luuid -lmpr
 
 ifdef DEBUG
 #  CPPFLAGS += -Wno-trampolines

@@ -31,11 +31,13 @@ Keyboard handling
   * Tweak keyclick, avoid initial phantom click sound.
   * Do not reset IME (KeyAlphaMode) in full-screen applications (#1375).
   * New user-definable function toggle-ime for IME active/open mode (#1375).
+  * Keep IME active/open mode stable over window focus out/in (#1375).
 
 Configuration
   * More distinct values for setting BoxDrawing (#1388).
   * New option PadTaskbarIcon (mintty/wsltty#379)..
   * New user-definable functions toggle-app-cursor-keys, toggle-app-keypad.
+  * New option IMEFocusFix (experimental) (#1375).
 
 ### 3.8.3 (09 June 2026) ###
 

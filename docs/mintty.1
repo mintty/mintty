@@ -2239,6 +2239,35 @@ cursor keys or application keypad mode is active.
 This does not affect non-IME keyboard input operation.
 
 .TQ
+\fBIME focus fix\fP (IMEFocusFix=) [EXPERIMENTAL]
+IMEs have two glitches around window focus change:
+The unstable open status glitch (issue #1375) may reset IME open mode after a 
+focus out / focus in switch of the window. Mintty has a workaround for that.
+With the workaround, the double-Shift glitch appears; after focus out/in, 
+to switch IME mode manually, it may be necessary to apply the respective 
+function twice. Mintty also tries to workaround that.
+
+This setting is a list of message numbers, referring to Windows IME Notify 
+messages and their sub-functions, and specifies to which of them the 
+workaround hook on focus in shall be applied.
+Unfortunately, working numbers are different for various IMEs and no 
+common workaround that would derive the details automatically was found.
+
+Effective values are:
+.ul
+.en
+\fB2\fP: restore IME status on IME open status window notification
+.en
+\fB6\fP: restore IME status on IME set conversion mode notification
+.en
+\fB8\fP: restore IME status on IME set/reset open status notification
+.en
+\fB11\fP: restore IME status on IME set composition window notification
+./ul
+For values working with CJK and some other IMEs, see wiki Tips page 
+\fIhttps://github.com/mintty/mintty/wiki/Tips#input\-method\-support\fP.
+
+.TQ
 \fBOld special application keypad behaviour\fP (OldAppKeypad=0)
 Until 3.8.2, VT220-style application keypad keys would also be sent 
 in non-VT220 mode if application keypad mode is enabled and application 
@@ -4748,7 +4777,7 @@ can be configured.
 \fBTabForegroundColour\fP=\fI\fP
 .en
 \fBTabBackgroundColour\fP=\fI\fP
-. add space between ./ul and .SH
+.# add space between ./ul and .SH
 
 ./ul
 
