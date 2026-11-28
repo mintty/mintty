@@ -679,6 +679,14 @@ the background image will be dimmed towards the background colour;
 with a value of 255, the alpha transparency values of the image will be used.
 
 
+## IME Cursor colour ##
+
+OSC 12 semantics is extended to change the cursor colour associated with the 
+current IME open mode, i.e. when it is used while IME open mode is active, 
+the IME cursor colour is changed (which can be preconfigured with 
+option IMECursorColour).
+
+
 ## Locale ##
 
 The locale and charset used by the terminal can be queried or changed using

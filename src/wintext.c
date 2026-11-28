@@ -3231,7 +3231,11 @@ win_text(int tx, int ty, wchar *text, int len, cattr attr, cattr *textattr, usho
     // some tricky interworking needs to be sorted out (#1157);
     // currently the assumption is that line cursors should be thin enough 
     // to make this fix less important
-    cursor_colour = colours[ime_open_native ? IME_CURSOR_COLOUR_I : CURSOR_COLOUR_I];
+    if (ime_open_native && cfg.ime_cursor_colour != DEFAULT_COLOUR)
+      cursor_colour = colours[IME_CURSOR_COLOUR_I];
+    else
+      cursor_colour = colours[CURSOR_COLOUR_I];
+
     //printf("cc (ime_open_native %d) %06X\n", ime_open_native, cursor_colour);
 
     //static uint mindist = 32768;
@@ -6119,9 +6123,8 @@ win_set_colour(colour_i i, colour c)
       when BG_COLOUR_I: cc(i, cfg.bg_colour);
       when CURSOR_COLOUR_I:
         cc(i, cfg.cursor_colour);
-        if (cfg.ime_cursor_colour != DEFAULT_COLOUR)
-          cc(IME_CURSOR_COLOUR_I, cfg.ime_cursor_colour);
-        //printf("ime_cc set -1 %06X\n", cfg.ime_cursor_colour);
+      when IME_CURSOR_COLOUR_I:
+        cc(IME_CURSOR_COLOUR_I, cfg.ime_cursor_colour);
       when SEL_COLOUR_I: cc(i, cfg.sel_bg_colour);
       when SEL_TEXT_COLOUR_I: cc(i, cfg.sel_fg_colour);
       when TEK_FG_COLOUR_I: cc(i, cfg.tek_fg_colour);
@@ -6134,12 +6137,14 @@ win_set_colour(colour_i i, colour c)
 #ifdef debug_brighten
     printf("colours[%d] = %06X\n", i, c);
 #endif
+    // set selected colour
     cc(i, c);
     if (i < 16) {
+      // align ANSI colours
       cc(i + ANSI0, c);
       cc(i + BG_ANSI0, c);
     }
-    else switch (i) {
+    else switch (i) {  // additional special settings
       when FG_COLOUR_I:
         // should we make this conditional,
         // unless bold colour has been set explicitly?
@@ -6172,28 +6177,10 @@ win_set_colour(colour_i i, colour c)
         colour fg = colours[FG_COLOUR_I], bg = colours[BG_COLOUR_I];
         colour _cc = colour_dist(c, fg) > colour_dist(c, bg) ? fg : bg;
         cc(CURSOR_TEXT_COLOUR_I, _cc);
-        if (cfg.ime_cursor_colour != DEFAULT_COLOUR) {
-          // effective IME cursor colour : configured IME cursor colour
-          // = effective cursor colour : configured cursor colour
-          // resp.
-          // effective IME cursor colour : effective cursor colour
-          // = configured IME cursor colour : configured cursor colour
-          uint r = (uint)red(_cc) * (uint)red(cfg.ime_cursor_colour);
-          if (red(cfg.cursor_colour))
-            r /= red(cfg.cursor_colour);
-          r = max(r, 255);
-          uint g = (uint)green(_cc) * (uint)green(cfg.ime_cursor_colour);
-          if (green(cfg.cursor_colour))
-            g /= green(cfg.cursor_colour);
-          g = max(r, 255);
-          uint b = (uint)blue(_cc) * (uint)blue(cfg.ime_cursor_colour);
-          if (blue(cfg.cursor_colour))
-            b /= blue(cfg.cursor_colour);
-          b = max(r, 255);
-          c = RGB(r, g, b);
-        }
-        cc(IME_CURSOR_COLOUR_I, c);
-        //printf("ime_cc set c %06X\n", c);
+      when IME_CURSOR_COLOUR_I:
+        // should we adjust cursor text colour alike for IME cursor?
+        // - in that case, we should probably switch/adjust dynamically
+        //   whenever IME active/open mode changes...
       }
       otherwise: ; // do nothing
     }

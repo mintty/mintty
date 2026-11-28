@@ -4582,6 +4582,10 @@ do_osc_control:
       return;
   }
 
+  // target cursor colour to IME cursor colour if IME mode active/open
+  if (i == CURSOR_COLOUR_I && win_get_ime())
+    i = IME_CURSOR_COLOUR_I;
+
   char * cont = strchr(s, ';');
   if (cont)
     *cont = 0;  // enable colour parsing with subsequent multiple values
@@ -4603,7 +4607,7 @@ do_osc_control:
     win_set_colour(i, c);
 
   if (cont) {  // support multiple osc controls
-    s = cont;  // original ';' position
+    s = cont;  // original ';' position, now NULled for the parsing above
     s++;
     if (osc_num >= 10 && osc_num <= 19) {  // "dynamic colors"
       int new_num;
