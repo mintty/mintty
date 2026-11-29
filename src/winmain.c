@@ -5188,7 +5188,7 @@ static struct {
     when WM_INPUTLANGCHANGE:
       term_indicate_ime(win_get_ime());
 
-    when WM_IME_NOTIFY:
+    when WM_IME_NOTIFY: {
 #define IMN_FIXFOCUS 0x0000
 
 #ifdef debug_ime
@@ -5244,6 +5244,7 @@ static char * IMN[] = {
 
       if (wp == IMN_SETOPENSTATUS || wp == IMN_SETCONVERSIONMODE)
         term_indicate_ime(win_get_ime());
+    }
 
     when WM_IME_STARTCOMPOSITION:
       ImmSetCompositionFont(imc, &lfont);

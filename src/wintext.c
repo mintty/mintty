@@ -4659,7 +4659,7 @@ skip_drawing:;
 
         // Symbols for Legacy Computing (U+1FB00-U+1FBFF)
 #if CYGWIN_VERSION_API_MINOR >= 74
-        when 0x1FB00 ... 0x1FB3B:  // sextants
+        when 0x1FB00 ... 0x1FB3B: { // sextants
           static char sextantslist[] = {
             0b100000, 0b010000, 0b110000, 0b001000, 0b101000, 0b011000,
             0b111000, 0b000100, 0b100100, 0b010100, 0b110100, 0b001100,
@@ -4686,7 +4686,8 @@ skip_drawing:;
             rectdraw12(0, 8, 6, 12, 0xF, fg);
           if (sextants & 0b000001)
             rectdraw12(6, 8, 12, 12, 0xF, fg);
-        when 0x1FB3C ... 0x1FB6F:  // diagonal blocks
+        }
+        when 0x1FB3C ... 0x1FB6F: { // diagonal blocks
           static signed char diagonalblocks [][10] = {
             {0, 8, 0, 12, 6, 12, -1},
             {0, 8, 0, 12, 12, 12, -1},
@@ -4745,6 +4746,7 @@ skip_drawing:;
             {6, 6, 0, 12, 12, 12, -1},
           };
           poly12(diagonalblocks[xc - 0x1FB3C]);
+        }
 #endif
         // 0x1FB70 ... 0x1FB8B:  // eighth blocks
         when 0x1FB70: rect(1, 0, 2, 8);
@@ -4837,7 +4839,7 @@ skip_drawing:;
         when 0x1FB9F:
           trio(0, 0, 0, 8, 8, 8, false, colmix(3));
 #if CYGWIN_VERSION_API_MINOR >= 74
-        when 0x1FBA0 ... 0x1FBAE:  // box drawing diagonals
+        when 0x1FBA0 ... 0x1FBAE: { // box drawing diagonals
           static char diaglist[] = {
             0b1000, 0b0100, 0b0010, 0b0001, 0b1010, 0b0101, 0b0011, 0b1100,
             0b1001, 0b0110, 0b0111, 0b1011, 0b1101, 0b1110, 0b1111
@@ -4851,6 +4853,7 @@ skip_drawing:;
             boxlines(false, 12, 24, 0, 12, -1, -1);
           if (diag & 1)
             boxlines(false, 24, 12, 12, 24, -1, -1);
+        }
 #endif
         // third blocks
         when 0x1FBCE: poly12((signed char []){0, 0, 8, 0, 8, 12, 0, 12, -1});
@@ -4918,7 +4921,7 @@ skip_drawing:;
                         arcpie(true, -8, -4, 8, 4, 0, 4, 8, 0);
         // segmented digits
 #if CYGWIN_VERSION_API_MINOR >= 74
-        when 0x1FBF0 ... 0x1FBF9:
+        when 0x1FBF0 ... 0x1FBF9: {
           static char sepdigitslist[] = {
             0b1111110, 0b0110000, 0b1101101, 0b1111001, 0b0110011,
             0b1011011, 0b1011111, 0b1110010, 0b1111111, 0b1111011
@@ -4940,11 +4943,12 @@ skip_drawing:;
             boxlines(false, 4 + xoff, 5, 4 + xoff, 10 + qoff, -1, -1);
           if (sepdigits & 0b0000001)
             boxlines(false, 6 + xoff, 12, 18, 12, -1, -1);
+        }
 #endif
 
         // Symbols for Legacy Computing Supplement (U+1CC00-U+1CEBF)
 #if CYGWIN_VERSION_API_MINOR >= 74
-        when 0x1CC21 ... 0x1CC2F:  // separated quadrants
+        when 0x1CC21 ... 0x1CC2F: { // separated quadrants
           static char sepquadrantslist[] = {
             0b1000, 0b0100, 0b1100, 0b0010, 0b1010,
             0b0110, 0b1110, 0b0001, 0b1001, 0b0101,
@@ -4960,7 +4964,8 @@ skip_drawing:;
             rectdraw12(2, 7, 4, 11, 0xF, fg);
           if (sepquadrants & 0b0001)
             rectdraw12(8, 7, 10, 11, 0xF, fg);
-        when 0x1CD00 ... 0x1CDE5:  // octants
+        }
+        when 0x1CD00 ... 0x1CDE5: { // octants
           static char octantslist[] = {
             0x20, 0x60, 0xE0, 0x10, 0x90, 0xD0, 0x30, 0xB0, 
             0x70, 0x08, 0x88, 0x48, 0xC8, 0xA8, 0x68, 0xE8, 
@@ -5010,7 +5015,8 @@ skip_drawing:;
             rectdraw12(0, 9, 6, 12, 0xF, fg);
           if (octants & 0x01)
             rectdraw12(6, 9, 12, 12, 0xF, fg);
-        when 0x1CE51 ... 0x1CE8F:  // separated sextants
+        }
+        when 0x1CE51 ... 0x1CE8F: { // separated sextants
           static char sepsextantslist[] = {
             0b100000, 0b010000, 0b110000, 0b001000, 0b101000, 0b011000,
             0b111000, 0b000100, 0b100100, 0b010100, 0b110100, 0b001100,
@@ -5039,7 +5045,8 @@ skip_drawing:;
             rectdraw12(2, 9, 4, 11, 0xF, fg);
           if (sepsextants & 0b000001)
             rectdraw12(8, 9, 10, 11, 0xF, fg);
-        when 0x1CE90 ... 0x1CEAF:  // sixteenth and quarter blocks
+        }
+        when 0x1CE90 ... 0x1CEAF: { // sixteenth and quarter blocks
           static char sixteenthblockslist [][4] = {
             {0, 0, 2, 2},
             {2, 0, 4, 2},
@@ -5077,6 +5084,7 @@ skip_drawing:;
           };
           char * b = sixteenthblockslist[xc - 0x1CE90];
           rectdraw(b[0], b[1], b[2], b[3], 0, fg);
+        }
 #endif
       }
 
@@ -6177,11 +6185,11 @@ win_set_colour(colour_i i, colour c)
         colour fg = colours[FG_COLOUR_I], bg = colours[BG_COLOUR_I];
         colour _cc = colour_dist(c, fg) > colour_dist(c, bg) ? fg : bg;
         cc(CURSOR_TEXT_COLOUR_I, _cc);
+      }
       when IME_CURSOR_COLOUR_I:
         // should we adjust cursor text colour alike for IME cursor?
         // - in that case, we should probably switch/adjust dynamically
         //   whenever IME active/open mode changes...
-      }
       otherwise: ; // do nothing
     }
   }
