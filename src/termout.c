@@ -1587,8 +1587,14 @@ write_ucschar(wchar hwc, wchar wc, int width)
   //    determined from the font once on-demand in the checking function;
   //    not fully implemented as approach 3. turns out well
   // for further optimisation, only non-ASCII characters are checked
+  // also skip checking self-drawn characters
+  bool selfdrawing(void) {
+    int fontfam = (term.curs.attr.attr & FONTFAM_MASK) >> ATTR_FONTFAM_SHIFT;
+    return fontfam > 10;
+  }
+
   string fs = cfg.font_subst;
-  if (*fs && c > 0x7F) {
+  if (*fs && c > 0x7F && !selfdrawing()) {
     cattrflags substattr = term.curs.attr.attr;
     bool ok = dw_has_glyph(c, term.curs.attr.attr);
     while (!ok) {
