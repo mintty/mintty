@@ -4210,6 +4210,7 @@ skip_drawing:;
                 xi + _x3, y0 + _y3, xi + _x4, y0 + _y4);
       DeleteObject(SelectObject(dc, oldpen));
     }
+    // fill polygon of up to 5 corners, end marked as -1 if fewer than 5
     void poly12(signed char pp[])
     {
       POINT p[5];
@@ -4424,11 +4425,12 @@ skip_drawing:;
       void boxline(int x1, int y1, int x2, int y2)
       {
         //printf("boxline %d/%d..%d/%d w %d\n", x1, y1, x2, y2, line_width);
-        // for dashed lines, use FillRect here
+
+        // for dashed lines (y3 < -2), use FillRect here
         // for slanted lines ╲ ╳ ╱, use LineTo below
-        // for box border lines, use LineTo below
-        //if (y3 != -2) {  // for slanted lines in ╲ ╳ ╱, rather use LineTo
-        if (y3 < -2) {  // dashed lines
+        // for box border lines, we could use LineTo below
+        // but for vertical/horizontal lines, use FillRect (slight speedup)
+        if (y3 < -2 || x1 == x2 || y1 == y2) {
           // apply pen width
           int w = penwidth;
           if (heavy)
@@ -4539,6 +4541,9 @@ skip_drawing:;
       LineTo(dc, xi + x2, y0 + y2);
     }
 
+    // set clipping region for the sake of halves in double-height lines and 
+    // overhang effects (like round-capped pens with DEC Technical symbols);
+    // we could optimise that for hardly noticeable speedup
     setclipr(xi, yclip, len);
     for (int i = 0; i < len; i++) {
       //setclipr(xi, yclip, 1);
@@ -4548,7 +4553,7 @@ skip_drawing:;
         xc = combine_surrogates(xc, origtext[i + 1]);
       }
       else if (is_low_surrogate(xc)) {
-        continue;  // also skip double char_width increment
+        continue;  // drawn with high surrogate, skip double xi increment
       }
       switch (xc) {
         // Box Drawing (U+2500-U+257F)
@@ -5349,7 +5354,8 @@ skip_drawing:;
     SetWorldTransform(dc, &old_xform);
 
   if (origtext) {
-    // we transfered the orig text pointer to origtext, so we free text
+    // we transfered the text pointer to origtext, 
+    // and assigned a blank background buffer to text, so we free that
     free(text);
   }
 }
