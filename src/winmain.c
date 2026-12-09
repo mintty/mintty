@@ -268,17 +268,24 @@ getregstr(HKEY key, wstring subkey, wstring attribute)
   RegOpenKeyW(key, subkey, &sk);
   if (!sk)
     return 0;
+
   DWORD type;
   DWORD len;
   int res = RegQueryValueExW(sk, attribute, 0, &type, 0, &len);
-  if (res)
+  if (res != ERROR_SUCCESS) {
+    RegCloseKey(sk);
     return 0;
-  if (!(type == REG_SZ || type == REG_EXPAND_SZ || type == REG_MULTI_SZ))
+  }
+
+  if (!(type == REG_SZ || type == REG_EXPAND_SZ || type == REG_MULTI_SZ)) {
+    RegCloseKey(sk);
     return 0;
+  }
+
   wchar * val = malloc (len);
   res = RegQueryValueExW(sk, attribute, 0, &type, (void *)val, &len);
   RegCloseKey(sk);
-  if (res) {
+  if (res != ERROR_SUCCESS) {
     free(val);
     return 0;
   }
@@ -300,19 +307,25 @@ getregval(HKEY key, wstring subkey, wstring attribute, uint def)
   RegOpenKeyW(key, subkey, &sk);
   if (!sk)
     return def;
+
   DWORD type;
   DWORD len;
   int res = RegQueryValueExW(sk, attribute, 0, &type, 0, &len);
-  if (res)
+  if (res != ERROR_SUCCESS) {
+    RegCloseKey(sk);
     return def;
+  }
+
   if (type == REG_DWORD) {
     DWORD val;
     len = sizeof(DWORD);
     res = RegQueryValueExW(sk, attribute, 0, &type, (void *)&val, &len);
     RegCloseKey(sk);
-    if (!res)
+    if (res == ERROR_SUCCESS)
       return (uint)val;
   }
+  else
+    RegCloseKey(sk);
   return def;
 #endif
 }
@@ -3163,10 +3176,13 @@ win_beep(uint tone, float vol, float freq, uint ms)
 static int beep_pid = -1;
 static int fd[2];
   if (beep_pid <= 0) {
-    pipe(fd);
+    if (pipe(fd) < 0)
+      return;
     beep_pid = fork();
     if (beep_pid == -1) {
       // error
+      close(fd[0]);
+      close(fd[1]);
       return;
     }
     else if (beep_pid > 0) { // parent
@@ -7935,11 +7951,11 @@ static int dynfonts = 0;
     {
 # ifdef copyfile_posix
       int f = open(fn, O_BINARY | O_RDONLY);
-      if (!f)
+      if (f < 0)
         return false;
       int t = open(tn, O_CREAT | O_WRONLY | O_BINARY |
                    (overwrite ? O_TRUNC : O_EXCL), 0755);
-      if (!t) {
+      if (t < 0) {
         close(f);
         return false;
       }

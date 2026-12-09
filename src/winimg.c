@@ -1129,7 +1129,7 @@ win_emoji_show(int x0, int y, wchar * efn, void * * bufpoi, int * buflen, int el
       char * fn = path_win_w_to_posix(efn);
       int f = open(fn, O_BINARY | O_RDONLY);
       free(fn);
-      if (f) {
+      if (f >= 0) {
         struct stat stat;
         if (0 == fstat(f, &stat)) {
           char * img = newn(char, stat.st_size);

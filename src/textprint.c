@@ -3,6 +3,7 @@
 #include "winpriv.h"  // win_prefix_title, win_unprefix_title
 #include <fcntl.h>
 #include <pwd.h>
+#include <winnls.h>  // GetOEMCP
 
 
 static wstring printer = 0;
@@ -32,7 +33,7 @@ printer_start_job(wstring printer_name)
   sprintf(pid, "%d", getpid());
 
   char n[11];
-  sprintf(n, "%d", ++np);
+  sprintf(n, "%u", ++np);
 
   // compose $tempdir/mintty.print.$USER.$$
   char * pref = "mintty-print.";
@@ -105,9 +106,13 @@ printer_finish_job(void)
     // which is not necessarily the same as GetOEMCP() !
     FILE * chcpcom = popen("$SYSTEMROOT/System32/chcp.com | /bin/sed -e 's,.*:,,' -e 's, ,,'", "r");
     char line[99];
-    fgets(line, sizeof line, chcpcom);
-    pclose(chcpcom);
-    int chcp = atoi(line);
+    int chcp = GetOEMCP();  // fallback
+    if (chcpcom) {
+      if (fgets(line, sizeof line, chcpcom)) {
+        chcp = atoi(line);
+      }
+      pclose(chcpcom);
+    }
 
     char * cmdformat = "@%%SYSTEMROOT%%\\System32\\chcp 65001 > nul:\r\n@start /min %%SYSTEMROOT%%\\notepad /w /pt \"%s\" \"%s\"\r\n@%%SYSTEMROOT%%\\System32\\chcp %d > nul:";
     char cmd[strlen(cmdformat) - 6 + strlen(wf) + strlen(pn) + 22 + 1];

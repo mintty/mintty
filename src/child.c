@@ -692,7 +692,7 @@ child_create(char *argv[], struct winsize *winp)
 char *
 child_tty(void)
 {
-  return ptsname(pty_fd);
+  return ptsname(pty_fd) ?: "";
 }
 
 uchar *
@@ -982,6 +982,8 @@ procres(int pid, char * res)
     return 0;
   int n = read(fd, fbuf, sizeof fbuf - 1);
   close(fd);
+  if (n < 0)
+    return 0;
   for (int i = 0; i < n - 1; i++)
     if (!fbuf[i])
       fbuf[i] = ' ';
@@ -996,9 +998,13 @@ static int
 procresi(int pid, char * res)
 {
   char * si = procres(pid, res);
-  int i = atoi(si);
-  free(si);
-  return i;
+  if (si) {
+    int i = atoi(si);
+    free(si);
+    return i;
+  }
+  else
+    return -1;
 }
 
 #ifndef HAS_LOCALES
@@ -1023,20 +1029,21 @@ grandchild_process_list(void)
     char * pn = e->d_name;
     int thispid = atoi(pn);
     if (thispid && thispid != pid) {
+      // not including the direct child (pid)
       char * ctty = procres(thispid, "ctty");
       if (ctty) {
         if (0 == strcmp(ctty, tty)) {
           int ppid = procresi(thispid, "ppid");
           int winpid = procresi(thispid, "winpid");
-          // not including the direct child (pid)
-          ttyprocs = renewn(ttyprocs, nttyprocs + 1);
-          ttyprocs[nttyprocs].pid = thispid;
-          ttyprocs[nttyprocs].ppid = ppid;
-          ttyprocs[nttyprocs].winpid = winpid;
           char * cmd = procres(thispid, "cmdline");
-          ttyprocs[nttyprocs].cmdline = cmd;
-
-          nttyprocs++;
+          if (cmd) {
+            ttyprocs = renewn(ttyprocs, nttyprocs + 1);
+            ttyprocs[nttyprocs].pid = thispid;
+            ttyprocs[nttyprocs].ppid = ppid;
+            ttyprocs[nttyprocs].winpid = winpid;
+            ttyprocs[nttyprocs].cmdline = cmd;
+            nttyprocs ++;
+          }
         }
         free(ctty);
       }
@@ -1255,8 +1262,10 @@ foreground_prog()
     FILE * enf = fopen(exename, "r");
     if (enf) {
       char exepath[MAX_PATH + 1];
-      fgets(exepath, sizeof exepath, enf);
+      char * got = fgets(exepath, sizeof exepath, enf);
       fclose(enf);
+      if (!got)
+        return 0;
       // get basename of program path
       char * exebase = strrchr(exepath, '/');
       if (exebase)
