@@ -3573,9 +3573,17 @@ win_text(int tx, int ty, wchar *text, int len, cattr attr, cattr *textattr, usho
   void clear_run() {
     if (!underlaid) {
       // clear background of current output chunk
-      HBRUSH bgb = CreateSolidBrush(bg);
-      FillRect(dc, &box, bgb);
-      DeleteObject(bgb);
+      if (!cfg.bloom) {
+        // need to FillRect rather than TextOut(" ") to fix #1310
+        // would cause phantom cursor with Bloom; with restriction to !bloom,
+        // there's still some clearing artefact in bottom of upper lines
+        HBRUSH bgb = CreateSolidBrush(bg);
+        FillRect(dc, &box, bgb);
+        DeleteObject(bgb);
+      }
+      else
+        // the cfg.bloom variant
+        ExtTextOutW(dc, xt, yt, eto_options | ETO_OPAQUE, &box0, W(" "), 1, dxs);
 
       underlaid = true;
     }
