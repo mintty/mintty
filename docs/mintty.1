@@ -2782,6 +2782,9 @@ Setting this to 1, a TAB character after the last column in the line
 Setting this to 2, a TAB character moving up to the line end will also 
 set the pending wrap condition, so that a subsequent character will wrap.
 
+Default value 0 is compatible with DEC terminals and xterm.
+It is however recommendable to set WrapTab=2 for consistent auto-wrap behaviour.
+
 .TQ
 \fBEnable indicator status line\fP (StatusLine=false)
 This setting enables the DEC indicator status line initially (or on hard terminal reset).

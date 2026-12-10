@@ -570,7 +570,7 @@ To enhance protection against malicious paste contents, setting
 option `FilterPasteControls` can drop control characters from paste contents.
 
 
-## Unexpected behaviour with certain applications (e.g. vim) ##
+## Adjust terminal behaviour (e.g. to certain applications like text editors) ##
 
 If for example the PgUp and PgDn keys do not work in your editor, the reason 
 may be that in the mintty Options, the Terminal Type was set to "vt100" 
@@ -595,6 +595,20 @@ Follow the advice in
 to create a fixed terminfo entry that removes this mapping,
 or use a suitable alternative setting for the environment variable TERM, 
 for example `TERM=xterm-color`.
+
+### Emacs feature configuration ###
+
+Make use of xterm `modifyOtherKeys` mode to detect more modified keys 
+than the standard keyboard layout.
+Add this to _~/.emacs_:
+
+```
+(setq xterm-extra-capabilities '(modifyOtherKeys))
+```
+
+Add `getSelection setSelection` to the list to enable OSC 52 clipboard 
+copy/paste functions (note that they are considered a security risk), 
+if they are enabled by setting `AllowSetSelection` and `AllowPasteSelection`.
 
 ### Mode-dependent cursor in vim ###
 
@@ -648,6 +662,15 @@ Note that the last line causes vi-compatible behaviour to be used when pressing 
 
 ```
 noremap! <Esc>O[ <C-c>
+```
+
+## Auto-wrap extension ##
+
+To extend auto-wrap behaviour of DEC terminals (around the "pending wrap" state) 
+to also apply before and after TAB characters, configure:
+
+```
+WrapTab=2
 ```
 
 
