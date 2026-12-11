@@ -2911,13 +2911,14 @@ sine waveform. These are only effective if the audio output library
 Value 0 (also the fallback) resorts to the Windows Beep function.
 
 .TQ
-\fBPrinter\fP (Printer=)
+\fBPrinter\fP (Printer=*)
 The ANSI standard defines control sequences ("Media Copy") for sending 
 text to a printer,
 which are used by some terminal applications such as the mail reader
 \fBpine\fP.
 The Windows printer to send such text to can be selected here.
-By default, printing is disabled.
+Value "*" selects the Windows default printer.
+With empty setting, printing is disabled.
 If printing gets disabled in the Options menu, an active print connection 
 will be ended; if the printer is changed, an active print connection 
 will be continued with the previous printer.

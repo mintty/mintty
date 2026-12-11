@@ -14,6 +14,7 @@ Terminal features
   * New escape sequence DECSET 7720 to control wide graphics characters mode.
   * Revise cursor colour handling in IME mode.
   * Adjust graphics positions on rectangular copy / margin scroll.
+  * Enable printing to Windows default printer by default.
 
 Character rendering
   * Implement self-drawn non-BMP block symbols for legacy computing (#935).
