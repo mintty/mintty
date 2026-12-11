@@ -13,6 +13,7 @@ Terminal features
   * Support DECRQM 1046 as fixed in xterm 412.
   * New escape sequence DECSET 7720 to control wide graphics characters mode.
   * Revise cursor colour handling in IME mode.
+  * Adjust graphics positions on rectangular copy / margin scroll.
 
 Character rendering
   * Implement self-drawn non-BMP block symbols for legacy computing (#935).

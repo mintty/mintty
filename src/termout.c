@@ -544,6 +544,18 @@ copy_rect(short y0, short x0, short y1, short x1, short y2, short x2)
       }
     }
   }
+  // Move graphics if within the scroll region
+  for (imglist * img = term.imgs.first; img; img = img->next) {
+    long long int imgtop = img->top - term.virtuallines;
+    if (imgtop + img->height > y0 && imgtop <= y1
+     && img->left + img->width > x0 && img->left <= x1
+       )
+    {
+      //printf("copy_rect moving img @%lld:%d\n", imgtop, img->left);
+      img->top += y2 - y0;
+      img->left += x2 - x0;
+    }
+  }
 }
 
 void

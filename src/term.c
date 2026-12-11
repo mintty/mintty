@@ -2150,6 +2150,8 @@ term_do_scroll(int topline, int botline, int lines, bool sb)
 
   if (term.lrmargmode && (term.marg_left || term.marg_right != term.cols - 1)) {
     scroll_rect(topline, botline, lines);
+    // Move graphics if within the scroll region: done within copy_rect
+
     return;
   }
 
@@ -2231,10 +2233,10 @@ term_do_scroll(int topline, int botline, int lines, bool sb)
     scroll_pos(&term.sel_end);
 
     // Move graphics if within the scroll region
-    for (imglist * cur = term.imgs.first; cur; cur = cur->next) {
-      long long int imgtop = cur->top - term.virtuallines;
-      if (imgtop >= topline && imgtop < botline)
-        cur->top += lines;
+    for (imglist * img = term.imgs.first; img; img = img->next) {
+      long long int imgtop = img->top - term.virtuallines;
+      if (imgtop + img->height > topline && imgtop < botline)
+        img->top += lines;
     }
   }
   else {  // Move up lines
@@ -2249,10 +2251,11 @@ term_do_scroll(int topline, int botline, int lines, bool sb)
     // so compensate for their implicit movement, 
     // but only within the visible screen area 
     // (scrollback positions need to be handled separately)
-    for (imglist * cur = term.imgs.first; cur; cur = cur->next) {
-      long long int imgtop = cur->top - term.virtuallines + lines;
-      if (imgtop >= 0 && (imgtop < topline || imgtop >= botline))
-        cur->top += lines;
+    for (imglist * img = term.imgs.first; img; img = img->next) {
+      long long int imgtop = img->top - term.virtuallines + lines;
+      if (imgtop >= 0 &&
+          (imgtop + img->height < topline || imgtop >= botline))
+        img->top += lines;
     }
 
     // Only push lines into the scrollback when scrolling off the top of the
