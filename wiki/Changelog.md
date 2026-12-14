@@ -1,3 +1,5 @@
+### 3.8.4 (14 December 2026) ###
+
 Unicode and Emoji data
   * Unicode 18.0 update.
   * Emoji update.

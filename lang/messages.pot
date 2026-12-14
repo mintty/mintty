@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: mintty\n"
 "Report-Msgid-Bugs-To: https://github.com/mintty/mintty/issues/700\n"
-"POT-Creation-Date: 2026-06-09 00:32+0200\n"
+"POT-Creation-Date: 2026-12-14 12:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: charset.c:229 charset.c:240 winmain.c:6988 winmain.c:7101 winmain.c:7108
+#: charset.c:229 charset.c:240 winmain.c:7328 winmain.c:7441 winmain.c:7448
 msgid "(Default)"
 msgstr ""
 
@@ -60,301 +60,301 @@ msgstr ""
 msgid "TERMINATED"
 msgstr ""
 
-#: child.c:1485
+#: child.c:1494
 msgid "Error: Could not fork child daemon"
 msgstr ""
 
 #. __ Setting false for Boolean options (localization optional)
-#: config.c:691
+#: config.c:695
 msgid "no"
 msgstr ""
 
 #. __ Setting true for Boolean options (localization optional)
-#: config.c:693
+#: config.c:697
 msgid "yes"
 msgstr ""
 
 #. __ Setting false for Boolean options (localization optional)
-#: config.c:695
+#: config.c:699
 msgid "false"
 msgstr ""
 
 #. __ Setting true for Boolean options (localization optional)
-#: config.c:697
+#: config.c:701
 msgid "true"
 msgstr ""
 
 #. __ Setting false for Boolean options (localization optional)
-#: config.c:699
+#: config.c:703
 msgid "off"
 msgstr ""
 
 #. __ Setting true for Boolean options (localization optional)
-#: config.c:701
+#: config.c:705
 msgid "on"
 msgstr ""
 
 #. __ Options - Text - Emojis - Placement (localization optional)
-#: config.c:730
+#: config.c:734
 msgid "stretch"
 msgstr ""
 
 #. __ Options - Text - Emojis - Placement (localization optional)
-#: config.c:732
+#: config.c:736
 msgid "align"
 msgstr ""
 
 #. __ Options - Text - Emojis - Placement (localization optional)
-#: config.c:734
+#: config.c:738
 msgid "middle"
 msgstr ""
 
 #. __ Options - Text - Emojis - Placement (localization optional)
-#: config.c:736
+#: config.c:740
 msgid "full"
 msgstr ""
 
 #. __ %s: unknown option name
-#: config.c:920
+#: config.c:924
 msgid "Ignoring unknown option '%s'"
 msgstr ""
 
-#: config.c:968 config.c:997
+#: config.c:972 config.c:1001
 msgid "Internal error: too many options"
 msgstr ""
 
-#: config.c:984
+#: config.c:988
 msgid "Internal error: too many options/comments"
 msgstr ""
 
 #. __ %2$s: option name, %1$s: invalid value
 #. report errors only during initialisation
-#: config.c:1154
+#: config.c:1158
 msgid "Ignoring invalid value '%s' for option '%s'"
 msgstr ""
 
 #. __ %s: option name
-#: config.c:1166
+#: config.c:1170
 msgid "Ignoring option '%s' with missing value"
 msgstr ""
 
 #. __ Config log: list heading
-#: config.c:1691
+#: config.c:1695
 msgid "Config files handled:"
 msgstr ""
 
 #. __ Config log: message for loaded file
-#: config.c:1730
+#: config.c:1734
 msgid "Config file loaded:"
 msgstr ""
 
 #. __ Config log: message for file to save to, if read-only
-#: config.c:1744
+#: config.c:1748
 msgid "Should save to config file but read-only:"
 msgstr ""
 
 #. __ Config log: message for file to save to
-#: config.c:1752
+#: config.c:1756
 msgid "Save to config file:"
 msgstr ""
 
 #. __ %1$s: config file name, %2$s: error message
-#: config.c:1960
+#: config.c:1988
 msgid ""
 "Could not save options to '%s':\n"
 "%s."
 msgstr ""
 
-#: config.c:2349
+#: config.c:2381
 msgid "◇ None (printing disabled) ◇"
 msgstr ""
 
-#: config.c:2351
+#: config.c:2383
 msgid "◆ Default printer ◆"
 msgstr ""
 
 #. __ UI localization disabled
-#: config.c:2460
+#: config.c:2492
 msgid "– None –"
 msgstr ""
 
 #. __ UI localization: use Windows desktop setting
-#: config.c:2462
+#: config.c:2494
 msgid "@ Windows language @"
 msgstr ""
 
 #. __ UI localization: use environment variable setting (LANGUAGE, LC_*)
-#: config.c:2464
+#: config.c:2496
 msgid "* Locale environm. *"
 msgstr ""
 
 #. __ UI localization: use mintty configuration setting (Text - Locale)
-#: config.c:2466
+#: config.c:2498
 msgid "= cfg. Text Locale ="
 msgstr ""
 
-#: config.c:2571
+#: config.c:2603
 msgid "simple beep"
 msgstr ""
 
-#: config.c:2572
+#: config.c:2604
 msgid "no beep"
 msgstr ""
 
-#: config.c:2573
+#: config.c:2605
 msgid "Default Beep"
 msgstr ""
 
-#: config.c:2574
+#: config.c:2606
 msgid "Critical Stop"
 msgstr ""
 
-#: config.c:2575
+#: config.c:2607
 msgid "Question"
 msgstr ""
 
-#: config.c:2576
+#: config.c:2608
 msgid "Exclamation"
 msgstr ""
 
-#: config.c:2577
+#: config.c:2609
 msgid "Asterisk"
 msgstr ""
 
-#: config.c:2620
+#: config.c:2652
 msgid "◇ None (system sound) ◇"
 msgstr ""
 
 #. __ terminal theme / colour scheme
 #. __ emojis style
-#: config.c:3061 config.c:3221 config.c:4025
+#: config.c:3093 config.c:3253 config.c:4057
 msgid "◇ None ◇"
 msgstr ""
 
 #. __ terminal theme / colour scheme used in dark mode
-#: config.c:3067 config.c:3213
+#: config.c:3099 config.c:3245
 msgid "◇ Same ◇"
 msgstr ""
 
 #. __ indicator of unsaved downloaded colour scheme
-#: config.c:3071 config.c:3226
+#: config.c:3103 config.c:3258
 msgid "downloaded / give me a name!"
 msgstr ""
 
-#: config.c:3177 config.c:3333 config.c:3416
+#: config.c:3209 config.c:3365 config.c:3448
 msgid "Could not load web theme"
 msgstr ""
 
-#: config.c:3528 config.c:3629
+#: config.c:3560 config.c:3661
 msgid "Cannot write theme file"
 msgstr ""
 
-#: config.c:3533 config.c:3634 config.c:3639
+#: config.c:3565 config.c:3666 config.c:3671
 msgid "Cannot store theme file"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4102 config.c:4470 config.c:4569
+#: config.c:4134 config.c:4502 config.c:4601
 msgid "as font"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4103 config.c:4475 config.c:4574
+#: config.c:4135 config.c:4507 config.c:4606
 msgid "as colour"
 msgstr ""
 
-#: config.c:4104
+#: config.c:4136
 msgid "as font & as colour"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4105 config.c:4480 config.c:4579
+#: config.c:4137 config.c:4512 config.c:4611
 msgid "xterm"
 msgstr ""
 
 #. __ Dialog button - show About text
-#: config.c:4253
+#: config.c:4285
 msgid "About..."
 msgstr ""
 
 #. __ Dialog button - save changes
-#: config.c:4256
+#: config.c:4288
 msgid "Save"
 msgstr ""
 
 #. __ Dialog button - cancel
-#: config.c:4260 winctrls.c:1277 windialog.c:895
+#: config.c:4292 winctrls.c:1277 windialog.c:895
 msgid "Cancel"
 msgstr ""
 
 #. __ Dialog button - apply changes
-#: config.c:4264
+#: config.c:4296
 msgid "Apply"
 msgstr ""
 
 #. __ Dialog button - take notice
-#: config.c:4268 windialog.c:892
+#: config.c:4300 windialog.c:892
 msgid "I see"
 msgstr ""
 
 #. __ Dialog button - confirm action
-#: config.c:4270 winctrls.c:1276 windialog.c:894
+#: config.c:4302 winctrls.c:1276 windialog.c:894
 msgid "OK"
 msgstr ""
 
 #. __ Options - Looks: treeview label
-#: config.c:4277 config.c:4338 config.c:4397
+#: config.c:4309 config.c:4370 config.c:4429
 msgid "Looks"
 msgstr ""
 
 #. __ Options - Looks: panel title
-#: config.c:4279
+#: config.c:4311
 msgid "Looks in Terminal"
 msgstr ""
 
 #. __ Options - Looks: section title
-#: config.c:4281
+#: config.c:4313
 msgid "Colours"
 msgstr ""
 
 #. __ Options - Looks:
-#: config.c:4285
+#: config.c:4317
 msgid "&Foreground..."
 msgstr ""
 
 #. __ Options - Looks:
-#: config.c:4289
+#: config.c:4321
 msgid "&Background..."
 msgstr ""
 
 #. __ Options - Looks:
-#: config.c:4293
+#: config.c:4325
 msgid "&Cursor..."
 msgstr ""
 
 #. __ Options - Looks:
-#: config.c:4304
+#: config.c:4336
 msgid "&Theme"
 msgstr ""
 
 #. __ Options - Looks: store colour scheme
-#: config.c:4309 config.c:4322 winctrls.c:484
+#: config.c:4341 config.c:4354 winctrls.c:484
 msgid "Store"
 msgstr ""
 
 #. __ Options - Looks:
 #. __ Options - Looks: configure dark mode theme
-#: config.c:4318 config.c:4330
+#: config.c:4350 config.c:4362
 msgid "&Darkmode"
 msgstr ""
 
 #. __ Options - Looks: name of web service
-#: config.c:4335
+#: config.c:4367
 msgid "Color Scheme Designer"
 msgstr ""
 
 #. __ Options - Looks: section title
-#: config.c:4340
+#: config.c:4372
 msgid "Transparency"
 msgstr ""
 
@@ -362,261 +362,261 @@ msgstr ""
 #. __ Options - Keys:
 #. __ Options - Mouse:
 #. __ Options - Window:
-#: config.c:4346 config.c:4728 config.c:4891 config.c:5089
+#: config.c:4378 config.c:4760 config.c:4923 config.c:5121
 msgid "&Off"
 msgstr ""
 
 #. __ Options - Looks: transparency
-#: config.c:4348
+#: config.c:4380
 msgid "&Low"
 msgstr ""
 
 #. __ Options - Looks: transparency, short form of radio button label "Medium"
-#: config.c:4350
+#: config.c:4382
 msgid "&Med."
 msgstr ""
 
 #. __ Options - Looks: transparency
-#: config.c:4352
+#: config.c:4384
 msgid "&Medium"
 msgstr ""
 
 #. __ Options - Looks: transparency
-#: config.c:4354
+#: config.c:4386
 msgid "&High"
 msgstr ""
 
 #. __ Options - Looks: transparency
-#: config.c:4356
+#: config.c:4388
 msgid "Gla&ss"
 msgstr ""
 
 #. __ Options - Looks: transparency
-#: config.c:4363 config.c:4375 config.c:4382
+#: config.c:4395 config.c:4407 config.c:4414
 msgid "Opa&que when focused"
 msgstr ""
 
 #. __ Options - Looks: transparency
-#: config.c:4368
+#: config.c:4400
 msgid "Blu&r"
 msgstr ""
 
-#: config.c:4389
+#: config.c:4421
 msgid "◄"
 msgstr ""
 
-#: config.c:4392
+#: config.c:4424
 msgid "►"
 msgstr ""
 
 #. __ Options - Looks: section title
-#: config.c:4399
+#: config.c:4431
 msgid "Cursor"
 msgstr ""
 
 #. __ Options - Looks: cursor type
-#: config.c:4404
+#: config.c:4436
 msgid "Li&ne"
 msgstr ""
 
 #. __ Options - Looks: cursor type
-#: config.c:4406
+#: config.c:4438
 msgid "Bloc&k"
 msgstr ""
 
 #. __ Options - Looks: cursor type
-#: config.c:4409
+#: config.c:4441
 msgid "Bo&x"
 msgstr ""
 
 #. __ Options - Looks: cursor type
-#: config.c:4412
+#: config.c:4444
 msgid "&Underscore"
 msgstr ""
 
 #. __ Options - Looks: cursor feature
-#: config.c:4417
+#: config.c:4449
 msgid "Blinkin&g"
 msgstr ""
 
 #. __ Options - Text: treeview label
-#: config.c:4424 config.c:4449 config.c:4464 config.c:4513 config.c:4563
-#: config.c:4588 config.c:4610 config.c:4623 config.c:4631
+#: config.c:4456 config.c:4481 config.c:4496 config.c:4545 config.c:4595
+#: config.c:4620 config.c:4642 config.c:4655 config.c:4663
 msgid "Text"
 msgstr ""
 
 #. __ Options - Text: panel title
-#: config.c:4426
+#: config.c:4458
 msgid "Text and Font properties"
 msgstr ""
 
 #. __ Options - Text: section title
-#: config.c:4428
+#: config.c:4460
 msgid "Font"
 msgstr ""
 
 #. __ Options - Text:
 #. __ Font chooser:
-#: config.c:4436 winctrls.c:1287
+#: config.c:4468 winctrls.c:1287
 msgid "Font st&yle:"
 msgstr ""
 
 #. __ Font chooser:
-#: config.c:4441 winctrls.c:1289
+#: config.c:4473 winctrls.c:1289
 msgid "&Size:"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4453 config.c:4532
+#: config.c:4485 config.c:4564
 msgid "Sho&w bold as font"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4458 config.c:4537
+#: config.c:4490 config.c:4569
 msgid "Show &bold as colour"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4466 config.c:4487 config.c:4565 config.c:4592
+#: config.c:4498 config.c:4519 config.c:4597 config.c:4624
 msgid "Show bold"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4494 config.c:4542 config.c:4598
+#: config.c:4526 config.c:4574 config.c:4630
 msgid "&Allow blinking"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4499 config.c:4603
+#: config.c:4531 config.c:4635
 msgid "Show dim as font"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4517 config.c:4550 config.c:4585
+#: config.c:4549 config.c:4582 config.c:4617
 msgid "Font smoothing"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4520 config.c:4553 config.c:4779 config.c:4818 config.c:4972
-#: config.c:4985
+#: config.c:4552 config.c:4585 config.c:4811 config.c:4850 config.c:5004
+#: config.c:5017
 msgid "&Default"
 msgstr ""
 
 #. __ Options - Text:
 #. __ Options - Window: scrollbar
-#: config.c:4522 config.c:4555 config.c:4777 config.c:4816 config.c:4970
-#: config.c:4983 config.c:5070
+#: config.c:4554 config.c:4587 config.c:4809 config.c:4848 config.c:5002
+#: config.c:5015 config.c:5102
 msgid "&None"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4524 config.c:4557 config.c:4778 config.c:4817 config.c:4971
-#: config.c:4984
+#: config.c:4556 config.c:4589 config.c:4810 config.c:4849 config.c:5003
+#: config.c:5016
 msgid "&Partial"
 msgstr ""
 
 #. __ Options - Text:
-#: config.c:4526 config.c:4559 config.c:4780 config.c:4819 config.c:4973
-#: config.c:4986
+#: config.c:4558 config.c:4591 config.c:4812 config.c:4851 config.c:5005
+#: config.c:5018
 msgid "&Full"
 msgstr ""
 
-#: config.c:4613
+#: config.c:4645
 msgid "&Locale"
 msgstr ""
 
-#: config.c:4616
+#: config.c:4648
 msgid "&Character set"
 msgstr ""
 
 #. __ Options - Text - Emojis:
 #. __ Options - Text:
-#: config.c:4627 config.c:4633
+#: config.c:4659 config.c:4665
 msgid "Emojis"
 msgstr ""
 
 #. __ Options - Text - Emojis:
-#: config.c:4637
+#: config.c:4669
 msgid "Style"
 msgstr ""
 
 #. __ Options - Text - Emojis:
-#: config.c:4642
+#: config.c:4674
 msgid "Placement"
 msgstr ""
 
 #. __ Options - Keys: treeview label
-#: config.c:4650 config.c:4680 config.c:4715 config.c:4733
+#: config.c:4682 config.c:4712 config.c:4747 config.c:4765
 msgid "Keys"
 msgstr ""
 
 #. __ Options - Keys: panel title
-#: config.c:4652
+#: config.c:4684
 msgid "Keyboard features"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4656
+#: config.c:4688
 msgid "&Backarrow sends ^H"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4661
+#: config.c:4693
 msgid "&Delete sends DEL"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4666
+#: config.c:4698
 msgid "Ctrl+LeftAlt is Alt&Gr"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4671
+#: config.c:4703
 msgid "AltGr is also Alt"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4676
+#: config.c:4708
 msgid "&Esc/Enter reset IME to alphanumeric"
 msgstr ""
 
 #. __ Options - Keys: section title
-#: config.c:4682
+#: config.c:4714
 msgid "Shortcuts"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4685
+#: config.c:4717
 msgid "Cop&y and Paste (Ctrl/Shift+Ins)"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4690
+#: config.c:4722
 msgid "&Menu and Full Screen (Alt+Space/Enter)"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4695
+#: config.c:4727
 msgid "&Switch window (Ctrl+[Shift+]Tab)"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4700
+#: config.c:4732
 msgid "&Zoom (Ctrl+plus/minus/zero)"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4705
+#: config.c:4737
 msgid "&Alt+Fn shortcuts"
 msgstr ""
 
 #. __ Options - Keys:
-#: config.c:4710
+#: config.c:4742
 msgid "&Ctrl+Shift+letter shortcuts"
 msgstr ""
 
 #. __ Options - Keys: section title
-#: config.c:4717 config.c:4735
+#: config.c:4749 config.c:4767
 msgid "Compose key"
 msgstr ""
 
@@ -625,7 +625,7 @@ msgstr ""
 #. __ Options - Modifier - Shift:
 #. __ Options - Window:
 #. __ Options - Modifier - Shift:
-#: config.c:4722 config.c:4883 config.c:4902 config.c:5081 config.c:5100
+#: config.c:4754 config.c:4915 config.c:4934 config.c:5113 config.c:5132
 msgid "&Shift"
 msgstr ""
 
@@ -634,7 +634,7 @@ msgstr ""
 #. __ Options - Modifier - Control:
 #. __ Options - Window:
 #. __ Options - Modifier - Control:
-#: config.c:4724 config.c:4885 config.c:4910 config.c:5083 config.c:5108
+#: config.c:4756 config.c:4917 config.c:4942 config.c:5115 config.c:5140
 msgid "&Ctrl"
 msgstr ""
 
@@ -643,112 +643,112 @@ msgstr ""
 #. __ Options - Modifier - Alt:
 #. __ Options - Window:
 #. __ Options - Modifier - Alt:
-#: config.c:4726 config.c:4887 config.c:4906 config.c:5085 config.c:5104
+#: config.c:4758 config.c:4919 config.c:4938 config.c:5117 config.c:5136
 msgid "&Alt"
 msgstr ""
 
 #. __ Options - Mouse: treeview label
-#: config.c:4742 config.c:4831 config.c:4863
+#: config.c:4774 config.c:4863 config.c:4895
 msgid "Mouse"
 msgstr ""
 
 #. __ Options - Mouse: panel title
-#: config.c:4744
+#: config.c:4776
 msgid "Mouse functions"
 msgstr ""
 
 #. __ Options - Mouse:
 #. __ Options - Selection:
-#: config.c:4752 config.c:4785 config.c:4801 config.c:4949
+#: config.c:4784 config.c:4817 config.c:4833 config.c:4981
 msgid "Cop&y on select"
 msgstr ""
 
 #. __ Options - Mouse:
 #. __ Options - Selection:
 #. __ Context menu:
-#: config.c:4757 config.c:4790 config.c:4954 wininput.c:693
+#: config.c:4789 config.c:4822 config.c:4986 wininput.c:693
 msgid "Copy with TABs"
 msgstr ""
 
 #. __ Options - Mouse:
 #. __ Options - Selection:
-#: config.c:4762 config.c:4795 config.c:4807 config.c:4959
+#: config.c:4794 config.c:4827 config.c:4839 config.c:4991
 msgid "Copy as &rich text"
 msgstr ""
 
 #. __ Options - Mouse:
 #. __ Options - Selection:
-#: config.c:4768 config.c:4775 config.c:4814 config.c:4968 config.c:4981
+#: config.c:4800 config.c:4807 config.c:4846 config.c:5000 config.c:5013
 msgid "Copy as &HTML"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4827
+#: config.c:4859
 msgid "Clic&ks place command line cursor"
 msgstr ""
 
 #. __ Options - Mouse: section title
-#: config.c:4833
+#: config.c:4865
 msgid "Click actions"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4836
+#: config.c:4868
 msgid "Right mouse button"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4839 config.c:4853
+#: config.c:4871 config.c:4885
 msgid "&Paste"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4841 config.c:4855
+#: config.c:4873 config.c:4887
 msgid "E&xtend"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4843
+#: config.c:4875
 msgid "&Menu"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4845 config.c:4859
+#: config.c:4877 config.c:4891
 msgid "Ente&r"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4850
+#: config.c:4882
 msgid "Middle mouse button"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4857
+#: config.c:4889
 msgid "&Nothing"
 msgstr ""
 
 #. __ Options - Mouse: section title
-#: config.c:4865
+#: config.c:4897
 msgid "Application mouse mode"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4868
+#: config.c:4900
 msgid "Default click target"
 msgstr ""
 
 #. __ Options - Mouse: application mouse mode click target
-#: config.c:4871
+#: config.c:4903
 msgid "&Window"
 msgstr ""
 
 #. __ Options - Mouse: application mouse mode click target
-#: config.c:4873
+#: config.c:4905
 msgid "&Application"
 msgstr ""
 
 #. __ Options - Mouse:
-#: config.c:4880 config.c:4898
+#: config.c:4912 config.c:4930
 msgid "Modifier for overriding default"
 msgstr ""
 
@@ -756,198 +756,198 @@ msgstr ""
 #. __ Options - Modifier - Win:
 #. __ Options - Window:
 #. __ Options - Modifier - Win:
-#: config.c:4889 config.c:4914 config.c:5087 config.c:5112
+#: config.c:4921 config.c:4946 config.c:5119 config.c:5144
 msgid "&Win"
 msgstr ""
 
 #. __ Options - Modifier - Super:
-#: config.c:4918 config.c:5116
+#: config.c:4950 config.c:5148
 msgid "&Sup"
 msgstr ""
 
 #. __ Options - Modifier - Hyper:
-#: config.c:4922 config.c:5120
+#: config.c:4954 config.c:5152
 msgid "&Hyp"
 msgstr ""
 
 #. __ Options - Selection: treeview label
-#: config.c:4932 config.c:4943 config.c:5007
+#: config.c:4964 config.c:4975 config.c:5039
 msgid "Selection"
 msgstr ""
 
 #. __ Options - Selection: panel title
-#: config.c:4934
+#: config.c:4966
 msgid "Selection and clipboard"
 msgstr ""
 
 #. __ Options - Selection:
-#: config.c:4938
+#: config.c:4970
 msgid "Clear selection on input"
 msgstr ""
 
 #. __ Options - Selection: section title
-#: config.c:4945
+#: config.c:4977
 msgid "Clipboard"
 msgstr ""
 
 #. __ Options - Selection:
-#: config.c:4995
+#: config.c:5027
 msgid "Trim space from selection"
 msgstr ""
 
 #. __ Options - Selection:
-#: config.c:5001
+#: config.c:5033
 msgid "Allow setting selection"
 msgstr ""
 
 #. __ Options - Selection: section title
 #. __ Options - Window: treeview label
-#: config.c:5009 config.c:5031 config.c:5056 config.c:5129
+#: config.c:5041 config.c:5063 config.c:5088 config.c:5161
 msgid "Window"
 msgstr ""
 
 #. __ Options - Selection: clock position of info popup for text size
-#: config.c:5014
+#: config.c:5046
 msgid "Show size while selecting (0..12)"
 msgstr ""
 
 #. __ Options - Selection:
-#: config.c:5021
+#: config.c:5053
 msgid "Suspend output while selecting"
 msgstr ""
 
 #. __ Options - Window: panel title
-#: config.c:5033
+#: config.c:5065
 msgid "Window properties"
 msgstr ""
 
 #. __ Options - Window: section title
-#: config.c:5035
+#: config.c:5067
 msgid "Default size"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5039
+#: config.c:5071
 msgid "Colu&mns"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5043
+#: config.c:5075
 msgid "Ro&ws"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5047
+#: config.c:5079
 msgid "C&urrent size"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5052
+#: config.c:5084
 msgid "Re&wrap on resize"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5060
+#: config.c:5092
 msgid "Scroll&back lines"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5065
+#: config.c:5097
 msgid "Scrollbar"
 msgstr ""
 
 #. __ Options - Window: scrollbar
-#: config.c:5068
+#: config.c:5100
 msgid "&Left"
 msgstr ""
 
 #. __ Options - Window: scrollbar
-#: config.c:5072
+#: config.c:5104
 msgid "&Right"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5078 config.c:5096
+#: config.c:5110 config.c:5128
 msgid "Modifier for scrolling"
 msgstr ""
 
 #. __ Options - Window:
-#: config.c:5125
+#: config.c:5157
 msgid "&PgUp and PgDn scroll without modifier"
 msgstr ""
 
 #. __ Options - Window: section title
-#: config.c:5131
+#: config.c:5163
 msgid "UI language"
 msgstr ""
 
 #. __ Options - Terminal: treeview label
-#: config.c:5141 config.c:5154 config.c:5215 config.c:5229
+#: config.c:5173 config.c:5186 config.c:5247 config.c:5261
 msgid "Terminal"
 msgstr ""
 
 #. __ Options - Terminal: panel title
-#: config.c:5143
+#: config.c:5175
 msgid "Terminal features"
 msgstr ""
 
 #. __ Options - Terminal:
-#: config.c:5147
+#: config.c:5179
 msgid "&Type"
 msgstr ""
 
 #. __ Options - Terminal: answerback string for ^E request
-#: config.c:5151
+#: config.c:5183
 msgid "&Answerback"
 msgstr ""
 
 #. __ Options - Terminal: section title
-#: config.c:5156
+#: config.c:5188
 msgid "Bell"
 msgstr ""
 
 #. __ Options - Terminal: bell
-#: config.c:5163
+#: config.c:5195
 msgid "► &Play"
 msgstr ""
 
 #. __ Options - Terminal: bell
-#: config.c:5169
+#: config.c:5201
 msgid "&Wave"
 msgstr ""
 
 #. __ Options - Terminal: bell
-#: config.c:5191 config.c:5204
+#: config.c:5223 config.c:5236
 msgid "&Flash"
 msgstr ""
 
 #. __ Options - Terminal: bell
-#: config.c:5193 config.c:5208
+#: config.c:5225 config.c:5240
 msgid "&Highlight in taskbar"
 msgstr ""
 
 #. __ Options - Terminal: bell
-#: config.c:5195 config.c:5212
+#: config.c:5227 config.c:5244
 msgid "&Popup"
 msgstr ""
 
 #. __ Options - Terminal: section title
-#: config.c:5217
+#: config.c:5249
 msgid "Printer"
 msgstr ""
 
 #. __ Options - Terminal:
-#: config.c:5232
+#: config.c:5264
 msgid "Prompt about running processes on &close"
 msgstr ""
 
 #. __ Options - Terminal:
 #. __ Context menu:
-#: config.c:5237 wininput.c:589
+#: config.c:5269 wininput.c:589
 msgid "Status Line"
 msgstr ""
 
-#: textprint.c:44 textprint.c:127
+#: textprint.c:45 textprint.c:132
 msgid "[Printing...] "
 msgstr ""
 
@@ -1269,54 +1269,54 @@ msgstr ""
 msgid "User commands"
 msgstr ""
 
-#: wininput.c:1514 wininput.c:1535 wininput.c:1537 wininput.c:1539
-#: wininput.c:1576
+#: wininput.c:1540 wininput.c:1561 wininput.c:1563 wininput.c:1565
+#: wininput.c:1602
 msgid "[NO SCROLL] "
 msgstr ""
 
-#: wininput.c:1527 wininput.c:1536 wininput.c:1541 wininput.c:1597
+#: wininput.c:1553 wininput.c:1562 wininput.c:1567 wininput.c:1623
 msgid "[SCROLL MODE] "
 msgstr ""
 
-#: winmain.c:4043
+#: winmain.c:4086
 msgid "Processes are running in session:"
 msgstr ""
 
-#: winmain.c:4044 winmain.c:4055
+#: winmain.c:4087 winmain.c:4098
 msgid "Close anyway?"
 msgstr ""
 
-#: winmain.c:4054
+#: winmain.c:4097
 msgid "Running WSL "
 msgstr ""
 
-#: winmain.c:4080
+#: winmain.c:4123
 msgid "Reset terminal?"
 msgstr ""
 
 #. __ Config log: message box heading
-#: winmain.c:4231
+#: winmain.c:4274
 msgid "Config log"
 msgstr ""
 
-#: winmain.c:4322
+#: winmain.c:4365
 msgid "Try '--help' for more information"
 msgstr ""
 
-#: winmain.c:4330
+#: winmain.c:4373
 msgid "Could not load icon"
 msgstr ""
 
-#: winmain.c:6810
+#: winmain.c:7150
 msgid "Usage:"
 msgstr ""
 
-#: winmain.c:6811
+#: winmain.c:7151
 msgid "[OPTION]... [ PROGRAM [ARG]... | - ]"
 msgstr ""
 
 #. __ help text (output of -H / --help), after initial line ("synopsis")
-#: winmain.c:6814
+#: winmain.c:7154
 msgid ""
 "Start a new terminal session running the specified program or the user's "
 "shell.\n"
@@ -1349,39 +1349,39 @@ msgid ""
 "See manual page for further command line options and configuration.\n"
 msgstr ""
 
-#: winmain.c:6988 winmain.c:7101 winmain.c:7108
+#: winmain.c:7328 winmain.c:7441 winmain.c:7448
 msgid "WSL distribution '%s' not found"
 msgstr ""
 
-#: winmain.c:7138
+#: winmain.c:7478
 msgid "Duplicate option '%s'"
 msgstr ""
 
-#: winmain.c:7146 winmain.c:7237
+#: winmain.c:7486 winmain.c:7577
 msgid "Unknown option '%s'"
 msgstr ""
 
-#: winmain.c:7148
+#: winmain.c:7488
 msgid "Option '%s' requires an argument"
 msgstr ""
 
-#: winmain.c:7175
+#: winmain.c:7515
 msgid "Syntax error in position argument '%s'"
 msgstr ""
 
-#: winmain.c:7186
+#: winmain.c:7526
 msgid "Syntax error in size argument '%s'"
 msgstr ""
 
-#: winmain.c:7346
+#: winmain.c:7686
 msgid "Syntax error in geometry argument '%s'"
 msgstr ""
 
-#: winmain.c:7506
+#: winmain.c:7846
 msgid "Mintty could not detach from caller, starting anyway"
 msgstr ""
 
-#: winmain.c:7889
+#: winmain.c:8229
 msgid "Using default title due to invalid characters in program name"
 msgstr ""
 
