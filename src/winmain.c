@@ -4662,7 +4662,9 @@ static struct {
         when IDM_COPY_HFMT: term_copy_as('f');
         when IDM_COPY_HTML: term_copy_as('H');
         when IDM_COPASTE: term_copy(); win_paste();
-        when IDM_CLRSCRLBCK: term_clear_scrollback(); term.disptop = 0;
+        when IDM_CLRSCRLBCK:
+          term_clear_search();  // avoid crash
+          term_clear_scrollback(); term.disptop = 0;
         when IDM_TOGLOG: toggle_logging();
         when IDM_HTML: term_export_html(false, GetKeyState(VK_SHIFT) & 0x80);
         when IDM_HTML_ALL: term_export_html(true, GetKeyState(VK_SHIFT) & 0x80);

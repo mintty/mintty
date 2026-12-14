@@ -27,6 +27,7 @@ Character rendering
 Window handling
   * Tweak keep-window-maximised fix not to resize the terminal incorrectly (#1370).
   * Keep window size when moving to different-DPI monitor.
+  * Avoid crash on clear scrollback.
   * Fix handling of DropCommands invalid trailing % format (#1384).
   * Padding taskbar title for stabilisation of its width is configurable (mintty/wsltty#379).
 
