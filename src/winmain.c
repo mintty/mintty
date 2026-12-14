@@ -211,7 +211,7 @@ trace_winsize(char * tag)
   RECT cr, wr;
   GetClientRect(wnd, &cr);
   GetWindowRect(wnd, &wr);
-  printf("winsize[%s] @%d/%d %d %d cl %d %d + %d/%d\n", tag, (int)wr.left, (int)wr.top, (int)(wr.right - wr.left), (int)(wr.bottom - wr.top), (int)(cr.right - cr.left), (int)(cr.bottom - cr.top), extra_width, norm_extra_width);
+  printf("winsize[%s] %d:%d @%d/%d %d %d cl %d %d + %d/%d\n", tag, term.rows, term.cols, (int)wr.left, (int)wr.top, (int)(wr.right - wr.left), (int)(wr.bottom - wr.top), (int)(cr.right - cr.left), (int)(cr.bottom - cr.top), extra_width, norm_extra_width);
 }
 #else
 #define trace_winsize(tag)	
@@ -5487,7 +5487,7 @@ static int olddelta;
     }
 
     when WM_SIZE: {
-      trace_resize(("# WM_SIZE (resizing %d) VK_SHIFT %02X\n", resizing, (uchar)GetKeyState(VK_SHIFT)));
+      trace_resize(("# WM_SIZE (resizing %d VK_SHIFT %02X) %d %d\n", resizing, (uchar)GetKeyState(VK_SHIFT), HIWORD(lp), LOWORD(lp)));
 #ifdef resize_view_via_drag_border
       if (get_mods() & MDK_ALT)
         return 0;
@@ -5612,9 +5612,10 @@ static int olddelta;
                        // (#487, microsoft/PowerToys#1050)
                        && !ctrl
                        ;
-        //printf("WM_SIZE scale_font %d zoom_token %d\n", scale_font, zoom_token);
+        //printf("WM_SIZE scale_font %d zoom_token %d size0 %d:%d\n", scale_font, zoom_token, term.rows0, term.cols0);
         int rows0 = term.rows0, cols0 = term.cols0;
         win_adapt_term_size(false, scale_font);
+        trace_winsize("WM_SIZE > win_adapt_term_size");
         if (wp == SIZE_MAXIMIZED) {
           term.rows0 = rows0;
           term.cols0 = cols0;
@@ -5622,12 +5623,21 @@ static int olddelta;
         if (zoom_token > 0)
           zoom_token = zoom_token >> 1;
         default_size_token = false;
+
+#ifdef miserable_attempt_to_fix_size_after_DPI_change
+#warning this would preserve the size but remove the window border ?!?
+        if (term.rows != y || term.cols != x) {  // y, x be set before _adapt
+          win_set_chars_keep_fullscreen(y, x);
+          trace_winsize("WM_SIZE > win_set_chars_keep_fullscreen");
+        }
+#endif
       }
       else if (cfg.rewrap_on_resize == 2) {
         // support continuous reflow while resizing;
         // for this to work at acceptable speed (esp. with long scrollback) 
         // a partial/lazy version of the reflow procedure is required
         do_win_adapt_term_size(false, false, true);
+        trace_winsize("WM_SIZE > do_win_adapt_term_size");
       }
 
       return 0;
@@ -5635,6 +5645,7 @@ static int olddelta;
 
     when WM_EXITSIZEMOVE or WM_CAPTURECHANGED: { // after mouse-drag resizing
       trace_resize(("# WM_EXITSIZEMOVE (resizing %d) VK_SHIFT %02X\n", resizing, (uchar)GetKeyState(VK_SHIFT)));
+      trace_winsize("WM_EXITSIZEMOVE");
 #ifdef resize_view_via_drag_border
       if (get_mods() & MDK_ALT)
         return 0;
@@ -5649,12 +5660,22 @@ static int olddelta;
         win_destroy_tip();
         trace_resize((" (win_proc (WM_EXITSIZEMOVE) -> win_adapt_term_size)\n"));
         win_adapt_term_size(shift, false);
+        trace_winsize("WM_EXITSIZEMOVE > win_adapt_term_size");
+
+#ifdef failed_attempt_to_fix_size_after_DPI_change
+        if (term.rows != y || term.cols != x) {  // y, x be set before _adapt
+          win_set_chars_keep_fullscreen(y, x);
+          trace_winsize("WM_EXITSIZEMOVE > win_set_chars_keep_fullscreen");
+        }
+#endif
       }
 
       win_synctabs(2);
     }
 
     when WM_MOVE:
+      //trace_winsize("WM_MOVE");
+
       // enable coupled moving of window tabs on Win+Shift moving;
       // (#600#issuecomment-366643426, if SessionGeomSync ≥ 2);
       // avoid mutual repositioning (endless flickering);
@@ -5698,6 +5719,8 @@ static int olddelta;
     when WM_WINDOWPOSCHANGING:
       poschanging = true;
       trace_resize(("# WM_WINDOWPOSCHANGING %3X (resizing %d) %d %d @ %d %d\n", WP->flags, resizing, WP->cy, WP->cx, WP->y, WP->x));
+      trace_winsize("WM_WINDOWPOSCHANGING");
+
       // https://stackoverflow.com/questions/53000291
       // suggests this tweak to avoid flicker on horizontal scrolling
       // but it does not work
@@ -5707,6 +5730,8 @@ static int olddelta;
 
     when WM_WINDOWPOSCHANGED: {
       poschanging = false;
+      //trace_winsize("WM_WINDOWPOSCHANGED");
+
       if (disable_poschange)
         // avoid premature Window size adaptation (#649?) during startup
         break;
@@ -5738,7 +5763,9 @@ static int olddelta;
           // columns will be less
           //win_init_fonts(cfg.font.size, true);
           font_cs_reconfig(true);
+          trace_winsize("WM_WINDOWPOSCHANGED > font_cs_reconfig");
           win_adapt_term_size(true, false);
+          trace_winsize("WM_WINDOWPOSCHANGED > win_adapt_term_size");
         }
       }
     }
@@ -5753,6 +5780,14 @@ static int olddelta;
     }
 
     when WM_DPICHANGED: {
+      trace_winsize("WM_DPICHANGED");
+
+      // clear the resizing token set at WM_ENTERSIZEMOVE, 
+      // so a window move between monitors of different DPI 
+      // shall not trigger the size adjustment later, 
+      // as it would often slightly reduce window size
+      resizing = false;
+
       if (!cfg.handle_dpichanged) {
 #ifdef debug_dpi
         printf("WM_DPICHANGED (unhandled) %d (aware %d handle %d)\n", dpi, per_monitor_dpi_aware, cfg.handle_dpichanged);
@@ -5782,14 +5817,16 @@ static int olddelta;
                      SWP_NOZORDER | SWP_NOACTIVATE);
 
         font_cs_reconfig(true);
+        trace_winsize("WM_DPICHANGED > font_cs_reconfig");
 
-        // reestablish terminal size
+        // reestablish terminal size (#774)
         if (term.rows != y || term.cols != x) {
 #ifdef debug_dpi
           printf("term w/h %d/%d -> %d/%d, fixing\n", x, y, term.cols, term.rows);
 #endif
           // win_fix_position also clips the window to desktop size
           win_set_chars_keep_fullscreen(y, x);
+          trace_winsize("WM_DPICHANGED > win_set_chars_keep_fullscreen");
         }
 
         is_in_dpi_change = false;
