@@ -1100,6 +1100,23 @@ void
 child_write(const char *buf, uint len)
 {
   if (pty_fd >= 0) {
+    // On a plain ^C to a Windows program (wsl.exe), cygwin write() attaches
+    // to its console, which deadlocks if conpty is blocked on pending output
+    // that we are not reading meanwhile (mintty/wsltty#375);
+    // so send ^C as win32 key events (press, release) instead;
+    // not via wslbridge2, which would pass them to the application.
+    const char * intr;
+    while (support_wsl && !cfg.wslbridge && term.win32_input
+           && (intr = memchr(buf, CTRL('C'), len))) {
+      static const char key[] = "\e[67;46;3;1;8;1_\e[67;46;3;0;8;1_";
+      if (intr > buf)
+        write(pty_fd, buf, intr - buf);
+      write(pty_fd, key, sizeof key - 1);
+      len -= intr + 1 - buf;
+      buf = intr + 1;
+    }
+    if (!len)
+      return;
 #ifdef debug_pty
     int n =
 #endif
