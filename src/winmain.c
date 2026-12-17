@@ -7871,7 +7871,7 @@ static int dynfonts = 0;
     setenv("HOSTLANG", getlocenvcat("LC_CTYPE"), true);
     char * envs_to_wsl_exe = getenv("WSLENV");
     if (envs_to_wsl_exe)
-      envs_to_wsl_exe = asform("%s::HOSTTERM::HOSTLANG");
+      envs_to_wsl_exe = asform("%s::HOSTTERM::HOSTLANG", envs_to_wsl_exe);
     else
       envs_to_wsl_exe = "HOSTTERM::HOSTLANG";
     setenv("WSLENV", envs_to_wsl_exe, true);

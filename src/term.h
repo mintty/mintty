@@ -567,6 +567,7 @@ struct term {
   bool report_font_changed;
   bool report_ambig_width;
   bool bracketed_paste;
+  bool win32_input;       // requested by Windows conpty (DECSET 9001)
   bool show_scrollbar;
   bool app_scrollbar;
   bool disable_bidi;

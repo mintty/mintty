@@ -2685,6 +2685,8 @@ set_modes(bool state)
           term.readline_mouse_3 = state;
         when 2004:       /* xterm bracketed paste mode */
           term.bracketed_paste = state;
+        when 9001:       /* win32 input mode, requested by conpty */
+          term.win32_input = state;
 
         /* Mintty private modes */
         when 7700:       /* CJK ambiguous width reporting */

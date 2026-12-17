@@ -18,6 +18,7 @@
 #include <signal.h>
 #include <sys/ioctl.h>
 #include <sys/wait.h>
+#include <sys/utsname.h>
 #ifdef __CYGWIN__
 #include <sys/cygwin.h>  // cygwin_internal
 #endif
@@ -1096,10 +1097,54 @@ grandchild_process_list(void)
   return res;
 }
 
+// Does our Windows child read its input from a conpty that accepts win32 key
+// events? Conpty announces them with DECSET 9001, but since 3.6.8 cygwin
+// filters that out, so also check for Windows 11, where they are always enabled.
+static bool
+conpty_win32_input(void)
+{
+  if (!support_wsl || cfg.wslbridge)
+    return false;
+  if (term.win32_input)
+    return true;
+
+  static int build = -1;
+  if (build < 0) {
+    struct utsname name;
+    string env = getenv("CYGWIN");
+    build = 0;
+    if (!(env && strstr(env, "disable_pcon")) && uname(&name) >= 0)
+      sscanf(name.sysname, "%*[^-]-%*[0-9.]-%d", &build);
+  }
+  return build >= 22000;
+}
+
 void
 child_write(const char *buf, uint len)
 {
   if (pty_fd >= 0) {
+    // On a plain ^C to a Windows program (wsl.exe), cygwin write() attaches
+    // to its console, which deadlocks if conpty is blocked on pending output
+    // that we are not reading meanwhile (mintty/wsltty#375);
+    // so send ^C as win32 key events (press, release) instead;
+    // not via wslbridge2, which would pass them to the application.
+    const char * intr;
+    while (len && conpty_win32_input() && (intr = memchr(buf, CTRL('C'), len))) {
+      // an ESC before ^C (Alt) must be a key event, too, as conpty would
+      // take it as the beginning of the key sequence
+      static const char key[] = "\e[67;46;3;1;8;1_\e[67;46;3;0;8;1_";
+      static const char esc[] = "\e[27;1;27;1;0;1_\e[27;1;27;0;0;1_";
+      bool alt = intr > buf && intr[-1] == '\e';
+      if (intr - alt > buf)
+        write(pty_fd, buf, intr - alt - buf);
+      if (alt)
+        write(pty_fd, esc, sizeof esc - 1);
+      write(pty_fd, key, sizeof key - 1);
+      len -= intr + 1 - buf;
+      buf = intr + 1;
+    }
+    if (!len)
+      return;
 #ifdef debug_pty
     int n =
 #endif
